@@ -1,0 +1,56 @@
+create database practice2;
+use practice2;
+
+create table customer(cid int primary key,cname varchar(30),address varchar(20),mobile bigint,email varchar(20));
+insert into customer values(1,'Vijay','Chennai',9895943454,'vj@gmail.com');
+insert into customer values(2,'Ajith','Vellore',9895943454,'aj@gmail.com');
+insert into customer values(3,'Surya','Trichy',9895943454,'sj@gmail.com');
+
+desc customer;
+drop table customer1;
+create table customer1(cid int,cname varchar(30),address varchar(20),mobile bigint,email varchar(20),constraint pk_c primary key(cid));
+insert into customer1 values(1,'Vijay','Chennai',9895943454,'vj@gmail.com');
+insert into customer1 values(2,'Ajith','Vellore',9895943454,'aj@gmail.com');
+insert into customer1 values(3,'Surya','Trichy',9895943454,'sj@gmail.com');
+
+select * from customer1;
+
+create table customer2(cid int,cname varchar(30),address varchar(20),mobile bigint,email varchar(20),deptno int,constraint pk_c primary key(cid,deptno));
+insert into customer2 values(1,'Vijay','Chennai',9895943454,'vj@gmail.com',18);
+insert into customer2 values(2,'Ajith','Vellore',9895943454,'aj@gmail.com',19);
+insert into customer2 values(3,'Surya','Trichy',9895943454,'sj@gmail.com',20);
+select * from customer2;
+
+-- -------------------------unique
+create table customer3(cid int unique,cname varchar(30),address varchar(20),mobile bigint,email varchar(20));
+insert into customer3 values(1,'Vijay','Chennai',9895943454,'vj@gmail.com');
+insert into customer3 values(2,'Ajith','Vellore',9895943454,'aj@gmail.com');
+insert into customer3 values(null,'Surya','Trichy',9895943454,'sj@gmail.com');
+
+select * from customer3;
+
+drop table customer4;
+create table customer4(cid int,cname varchar(30),address varchar(20),mobile bigint,email varchar(20),constraint uk_c unique(cid));
+insert into customer4 values(1,'Vijay','Chennai',9895943454,'vj@gmail.com');
+insert into customer4 values(null,'Ajith','Vellore',9895943454,'aj@gmail.com');
+insert into customer4 values(null,'Surya','Trichy',9895943454,'sj@gmail.com');
+
+select * from customer4;
+
+create table customer5(cid int,cname varchar(30),address varchar(20),mobile bigint,email varchar(20),deptno int,constraint uk_c unique(cid,deptno));
+insert into customer5 values(null,'Vijay','Chennai',9895943454,'vj@gmail.com',null);
+insert into customer5 values(2,'Ajith','Vellore',9895943454,'aj@gmail.com',19);
+insert into customer5 values(3,'Surya','Trichy',9895943454,'sj@gmail.com',20);
+alter table customer5 drop constraint uk_c;
+desc customer5;
+alter table customer5 add constraint uk_c5 unique(cid);
+select * from customer5;
+
+
+-- --------foreign
+create table dept(did int primary key,dname varchar(10));
+insert into dept values(10,'IT'),(20,'HR');
+
+create table empdetail(eno int primary key,ename varchar(10),desg char(3),salary int,deptno int,constraint fk foreign key(deptno) references dept(did));
+insert into empdetail values(101,'sam','prg',25000,10),(102,'alan','tl',45000,20),(103,'joe','pl',60000,10);
+desc empdetail;
